@@ -1,0 +1,51 @@
+<div class="max-w-7xl mx-auto pt-2 px-4 grid grid-cols-12 gap-2">
+    <!-- =================    Right Aside    /////////////////////////// -->
+    <aside class="col-span-2">
+        <aside class="w-full text-sm sticky top-17 bg-white rounded-[20px] shadow-sm border border-slate-50 p-2.5 flex flex-col gap-1" aria-label="Sidebar Navigation">
+            <button (click)="onFilterClick('following')" aria-current="true" class="flex items-center gap-4 p-2 cursor-pointer rounded-xl bg-blue-50 text-blue-600 font-semibold transition-colors duration-200">
+                <i class="fa-regular fa-newspaper w-5 text-center"></i>
+                <span>Feed</span>
+            </button>
+            <button (click)="onFilterClick('me')" class="flex items-center gap-4 p-2 cursor-pointer rounded-xl text-slate-700 font-semibold hover:bg-slate-50 transition-colors duration-200 group">
+                <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-slate-500 group-hover:text-slate-700 transition-colors"></i>
+                <span class="">My Posts</span>
+            </button>
+            <button (click)="onFilterClick('all')" class="flex items-center gap-4 p-2 cursor-pointer rounded-xl text-slate-700 font-semibold hover:bg-slate-50 transition-colors duration-200 group">
+                <i class="fa-solid fa-globe w-5 text-center text-slate-500 group-hover:text-slate-700 transition-colors"></i>
+                <span class="">Community</span>
+            </button>
+            <button class="flex items-center gap-4 p-2 cursor-pointer rounded-xl text-slate-700 font-semibold hover:bg-slate-50 transition-colors duration-200 group">
+                <i class="fa-regular fa-bookmark w-5 text-center text-slate-500 group-hover:text-slate-700 transition-colors"></i>
+                <span class="">Saved</span>
+            </button>
+        </aside>
+    </aside>
+    <!-- =================    Main Feed    /////////////////////////// -->
+    <main class="col-span-7 space-y-2">
+        <!-- <div class="flex justify-between w-full text-sm font-meduim text-heading bg-neutral-primary-soft border border-default rounded-base mt-3">
+            <a (click)="onFiltterClick('all')" aria-current="true" class="flex justify-center items-center w-full px-4 py-2 border-b border-default cursor-pointer hover:bg-neutral-secondary-medium ">
+                All
+            </a>
+            <a (click)="onFiltterClick('following')" class="flex justify-center items-center w-full px-4 py-2 border-b border-default cursor-pointer hover:bg-neutral-secondary-medium ">
+                Followers
+            </a>
+            <a (click)="onFiltterClick('me')" class="flex justify-center items-center w-full px-4 py-2 border-b border-default cursor-pointer hover:bg-neutral-secondary-medium ">
+                Only Me
+            </a>
+        </div> -->
+        <!-- ================= Creat Post && All Posts  /////////////////////////// -->
+        <app-creatpost></app-creatpost>
+        @for (item of feedPost(); track item._id) {
+        <app-allposts [feedPost]="item"></app-allposts>
+        }
+        <div class="flex min-h-10 items-center justify-center">
+            <span class="text-xs font-semibold text-slate-400">
+                You reched The end
+            </span>
+        </div>
+    </main>
+    <!-- =================    Left Aside    /////////////////////////// -->
+    <aside class="col-span-3">
+        <app-leftside></app-leftside>
+    </aside>
+</div>

@@ -1,0 +1,70 @@
+<header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-2 py-1.5 sm:gap-3 sm:px-3">
+        <div class="flex items-center gap-3">
+            <img alt="Route Posts" class="h-9 w-9 rounded-xl object-cover" src="/assets/route.png">
+            <p class="hidden text-xl font-extrabold text-slate-900 sm:block">Route Posts</p>
+        </div>
+        <!---?--------- Links --------------->
+        <nav class="flex min-w-0 items-center gap-1 overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50/90 px-1 py-1 sm:px-1.5">
+            <a
+                aria-current="page"
+                class="relative flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-extrabold transition sm:gap-2 sm:px-3.5 bg-white text-[#1f6fe5] "
+                routerLink="/feed"
+                data-discover="true"
+            >
+                <span class="relative">
+                    <i class="fa-regular fa-house"></i>
+                </span>
+                <span class="hidden sm:inline">Feed</span>
+                <span class="sr-only sm:hidden">Feed</span>
+            </a>
+            <a class="relative flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-extrabold transition sm:gap-2 sm:px-3.5 text-slate-600 hover:bg-white/90 hover:text-slate-900" routerLink="/profile" data-discover="true">
+                <span class="relative">
+                    <i class="fa-regular fa-user"></i>
+                </span>
+                <span class="hidden sm:inline">Profile</span>
+                <span class="sr-only sm:hidden">Profile</span>
+            </a>
+<a class="relative flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-extrabold transition sm:gap-2 sm:px-3.5 text-slate-600 hover:bg-white/90 hover:text-slate-900" routerLink="/notifications" data-discover="true">
+  <span class="relative">
+<i class="fa-regular fa-comment"></i>
+    @if(unReadCount() > 0){
+      <span class="absolute -right-2 -top-2 inline-flex min-w-[16px] items-center justify-center rounded-full bg-[#ef4444] px-1 text-[10px] font-black leading-4 text-white">{{unReadCount() >99 ? '99+' : unReadCount()}}</span>
+    }
+  </span>
+    <span class="hidden sm:inline">Notifications</span>
+    <span class="sr-only sm:hidden">Notifications</span></a>
+        </nav>
+        <!-- User Information -->
+          @if (userDataMenue) {
+          <div class="relative profile-container">
+            <button
+            (click)="toggleDropDown()"
+            class="flex items-center gap-2 cursor-pointer rounded-full border border-slate-200 bg-slate-50 px-2 py-1.5 transition hover:bg-slate-100">
+                <img [alt]="userDataMenue.name" class="h-8 w-8 rounded-full object-cover" [src]="userDataMenue.photo">
+                <span class="hidden max-w-35 truncate text-sm font-semibold text-slate-800 md:block">{{userDataMenue.name}}</span>
+                <i class="fa-solid fa-bars"></i>
+            </button>
+             @if (isDropDownOpen) {
+              <div class="profile-menue absolute -right-12 top-10 z-50 mt-2 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+                <button routerLink="profile" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+                    <i class="fa-regular fa-user"></i>
+                    Profile
+                </button>
+                <button routerLink="changepassword" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </button>
+                <div class="my-1 border-t border-slate-200"></div>
+                <button
+                (click)="logOut()"
+                class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+            </div>
+             }
+        </div>
+          }
+    </div>
+</header>

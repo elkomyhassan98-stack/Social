@@ -1,0 +1,191 @@
+<section>
+
+  <!-- Posts -->
+
+    <article class="bg-white rounded-[16px] my-3 shadow-sm border border-slate-200 p-4 font-sans">
+        <!-- user details  -->
+        <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+                <img [src]="feedPost.user.photo" [alt]="feedPost.user.name" class="size-10 rounded-full object-cover shrink-0 bg-slate-100 border border-slate-50">
+                <div>
+                    <a [routerLink]="['/profiledetails', feedPost.user._id]" class="text-[15px] font-bold text-slate-900 leading-tight hover:underline cursor-pointer">
+                        {{feedPost.user.name}}
+                    </a>
+                    <div class="flex items-center text-[13px] text-slate-500 mt-0.5 gap-1">
+                        <span class="hover:underline cursor-pointer">@{{feedPost.user.username}}</span>
+                        <span>&middot;</span>
+                        <span class="hover:underline cursor-pointer">{{feedPost.createdAt | realtivetime}}</span>
+                        <span>&middot;</span>
+                        <div class="p-0 w-fit items-center bg-neutral-secondary-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
+                            <select [disabled]="feedPost.user._id !== userId" class="border-none bg-transparent cursor-pointer ring-0 py-0 px-2 text-xs">
+                                <option value="public">public</option>
+                                <option value="following">followers</option>
+                                <option value="only_me">only me</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative group">
+                <button
+                    id="dropdownMenuIconButton"
+                    data-dropdown-toggle="dropdownDots"
+                    class="text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm p-2 focus:outline-none"
+                    type="button"
+                >
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+                <!-- Dropdown menu -->
+                <div id="dropdownDots" class="z-30 hidden group-hover:block absolute -left-30 top-6 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-36">
+                    <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdownMenuIconButton">
+                        <li>
+                            <button
+                            (click)="savePost(feedPost._id)"
+                            class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+                                @if (feedPost.bookmarked) {
+                                <span><i class="me-2 fa-solid fa-bookmark text-blue-600"></i>
+                                Saved Post
+                              </span>
+                                }@else {
+                              <span><i class="me-2 fa-regular fa-bookmark"></i>
+                                Save Post
+                              </span>
+                                }
+
+
+                            </button>
+                            @if (feedPost.user._id === userId) {
+                            <button
+                            data-modal-target="default-modal" data-modal-toggle="default-modal"
+                            class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+                                <i class="me-2 fa-solid fa-pen"></i>
+                                Edit post
+                            </button>
+<!-- Modal toggle -->
+<!-- Main modal -->
+<div id="default-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 w-full max-w-2xl max-h-full">
+        <!-- Modal content -->
+        <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+            <!-- Modal header -->
+            <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                <h3 class="text-lg font-medium text-heading">
+                    Terms of Service
+                </h3>
+                <button type="button" class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center" data-modal-hide="default-modal">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
+                    <span class="sr-only">Close modal</span>
+                </button>
+            </div>
+            <!-- Modal body -->
+            <div class="space-y-4 md:space-y-6 py-4 md:py-6">
+                <p class="leading-relaxed text-body">
+                    With less than a month to go before the European Union enacts new consumer privacy laws for its citizens, companies around the world are updating their terms of service agreements to comply.
+                </p>
+                <p class="leading-relaxed text-body">
+                    The European Union’s General Data Protection Regulation (G.D.P.R.) goes into effect on May 25 and is meant to ensure a common set of data rights in the European Union. It requires organizations to notify users as soon as possible of high-risk data breaches that could personally affect them.
+                </p>
+            </div>
+            <!-- Modal footer -->
+            <div class="flex items-center border-t border-default space-x-4 pt-4 md:pt-5">
+                <button data-modal-hide="default-modal" type="button" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">I accept</button>
+                <button data-modal-hide="default-modal" type="button" class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Decline</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+                            <button
+                            (click)="deletePostItem(feedPost._id)"
+                            class="inline-flex text-red-500 items-center w-full p-2 hover:bg-red-50 hover:text-red-600 rounded">
+                                <i class="me-2 fa-regular fa-trash-can"></i>
+                                Delete post
+                            </button>
+                            }
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- post content  -->
+        <div class="text-[15px] text-slate-900 mb-4">
+            @if (feedPost.body) {
+            <p>{{feedPost.body}}</p>
+            }
+            @if (feedPost.image) {
+            <img (click)="openImageModale(feedPost.image)" [src]="feedPost.image" class="w-full max-h-90 object-cover rounded shadow mt-2" alt="">
+            @if(imageModaleOpen()){
+        <div
+        (click)="closeImageModale()"
+        class="fixed inset-0 z-80 flex items-center justify-center bg-black/90 p-4 sm:p-8">
+            <button type="button" class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20">
+              <i class="fa-regular fa-circle-xmark"></i>
+            </button>
+            <img
+            (click)="$event.stopPropagation()"
+            alt="Hamadaw post image" class="max-h-full max-w-full object-contain" [src]="modaleImageSrc()">
+        </div>
+            }
+
+        @if (feedPost.sharedPost !== null) {
+          <app-sharedposts [sharedItem]="feedPost"></app-sharedposts>
+        }
+            }
+
+
+        </div>
+        <!-- like share comments  counts & view details -->
+        <div class="flex items-center justify-between text-[13px] text-slate-500 mb-3 px-1">
+            <div class="flex items-center gap-1.5 cursor-pointer hover:underline">
+                <div class="w-5 h-5 rounded-full bg-blue-500 text-white flex items-center justify-center text-2xs">
+                    <i class="fa-solid fa-thumbs-up"></i>
+                </div>
+                <span>{{feedPost.likesCount}} likes</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="cursor-pointer hover:underline">{{feedPost.sharesCount}} shares</span>
+                <span class="cursor-pointer hover:underline">{{feedPost.commentsCount}} comments</span>
+                <button [routerLink]="['/single', feedPost._id]" class="font-semibold cursor-pointer text-blue-600 hover:underline">
+                    View details
+                </button>
+            </div>
+        </div>
+        <hr class="border-t border-slate-200 mb-1">
+        <!-- buttons like - comment - share -->
+        <div class="flex items-center justify-between px-1 py-1">
+            <button (click)="likeOrUnlikePost(feedPost._id)" class="flex-1 cursor-pointer flex items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors">
+                @if(feedPost.likes.includes(idUser)){
+                <span class="text-blue-600 bg-gray-50 px-7 py-1">  <i class="fa-regular fa-thumbs-up text-lg text-blue-600"></i> Liked</span>
+                }@else {
+                  <span>  <i class="fa-regular fa-thumbs-up text-lg"></i> Like</span>
+                }
+
+
+
+
+            </button>
+            <button #click class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors">
+                <i class="fa-regular fa-message text-lg"></i>
+                Comment
+            </button>
+
+            <button (click)="sharePost(feedPost._id)" class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors">
+                @if(feedPost.isShare === true){
+              <span class="text-blue-600"><i class="fa-solid fa-share text-lg"></i>
+                Share
+              </span>
+                }@else {
+                <span><i class="fa-solid fa-share text-lg"></i>
+                Share
+              </span>
+                }
+
+            </button>
+        </div>
+        <hr class="border-t border-slate-200 mt-1 mb-3">
+        @defer (on interaction(click)) {
+          <app-commentpost [postId]="feedPost._id"></app-commentpost>
+        }
+    </article>
+
+</section>

@@ -1,0 +1,83 @@
+        <div class="bg-white p-5 shadow rounded-lg w-md h-max mt-42">
+            <div class="mb-3">
+                <h2 class="text-black text-2xl font-bold">Login to Route Posts</h2>
+                <p class="text-gray-400 text-sm">Log in and continue your social journey.</p>
+            </div>
+            <form [formGroup]="loginForm" (ngSubmit)="submitForm()">
+                <div class="relative mt-4">
+                    @let controlLogin = loginForm.get('email');
+                    <i class="fa-solid fa-at absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                    <input
+                        [class]="{
+                      'border-b-green-700' : controlLogin?.valid,
+                      'border-red-700' : controlLogin?.invalid && controlLogin?.touched
+                    }"
+                        formControlName="login"
+                        type="email"
+                        placeholder="Email Address or username"
+                        class="w-full pl-12 p-3 bg-gray-100 border border-gray-100 rounded-lg placeholder:text-[16px] placeholder:text-gray-400"
+                    >
+                </div>
+                @if (controlLogin?.invalid && controlLogin?.touched) {
+                <div class="flex px-5 py-1 text-sm  text-rose-600 rounded-base " role="alert">
+                    <span class="sr-only">Danger</span>
+                    <div>
+                        <ul class="list-disc list-outside space-y-1 ps-2.5">
+                            @if (controlLogin?.hasError('required')) {
+                            <li>Email or username is required.</li>
+                            }@else if (controlLogin?.hasError('minlength')) {
+                            <li>Please enter a valid email address or at least 3 characters  </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                }
+
+                <div class="relative mt-4">
+                    @let passwordControl = loginForm.get('password');
+                    <i class="fa-solid fa-key absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                    <input
+                    #pass
+                        [class]="{
+                      'border-b-green-700' : passwordControl?.valid,
+                      ' border-rose-600' : passwordControl?.invalid && passwordControl?.touched
+                    }"
+                        formControlName="password"
+                        type="password"
+                        placeholder="Password"
+                        class="w-full pl-12 p-3 bg-gray-100 border border-gray-100 rounded-lg placeholder:text-[16px] placeholder:text-gray-400"
+                    >
+                    <span (click)="showPassword(pass)" class="absolute top-1/2 inset-e-4 -translate-y-1/2 cursor-pointer">
+                      <i [class]="pass.type === 'password' ? 'fa fa-eye-slash' : 'fa fa-eye'" ></i>
+                    </span>
+                </div>
+                @if (passwordControl?.invalid && passwordControl?.touched) {
+                <div class="flex px-5 py-1 text-sm  text-rose-600 rounded-base " role="alert">
+                    <span class="sr-only">Danger</span>
+                    <div>
+                        <ul class=" list-disc list-outside space-y-1 ps-2.5">
+                            @if (passwordControl?.hasError('required')) {
+                            <li>Password is required.</li>
+                            }@else if (passwordControl?.hasError('pattern')) {
+                            <li>Incorrect password</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                }
+
+                <button type="submit" class="mt-4 w-full cursor-pointer rounded-xl py-3 text-base font-extrabold text-white transition disabled:opacity-60 bg-[#00298d] hover:bg-[#001f6b]">
+                Login an Account
+                @if (isLoading) {
+                <i class="fa fa-spinner animate-spin"></i>
+                }
+                </button>
+
+                <button
+                routerLink="/register"
+                type="button" class="mt-3 cursor-pointer hover:bg-gray-100 border border-blue-600 text-blue-600 w-full rounded-full py-2">
+                  Creat a new account
+                </button>
+
+            </form>
+        </div>

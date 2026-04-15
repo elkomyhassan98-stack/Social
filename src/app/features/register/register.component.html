@@ -1,0 +1,230 @@
+        <div class="bg-white  p-5 shadow rounded-lg w-md ">
+            <div class="mb-3">
+                <h2 class="text-black text-2xl font-bold">Create a new account</h2>
+                <p class="text-gray-400 text-sm">It is quick and easy.</p>
+            </div>
+            <form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+                <div class="relative">
+                  @let controlName = registerForm.get('name');
+                    <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                    <input
+                    [class]="{
+                      'border-b-green-700' : controlName?.valid,
+                      'border-red-700' : controlName?.invalid && controlName?.touched,
+                    }"
+                        formControlName="name"
+                        type="text"
+                        placeholder="Full Name"
+                        class=" w-full pl-12 p-3 bg-gray-100 border border-gray-100 rounded-lg placeholder:text-[16px] placeholder:text-gray-400">
+                </div>
+              @if (controlName?.invalid && controlName?.touched ) {
+              <div class="flex px-5 py-1 text-sm  text-rose-600 rounded-base" role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                  <ul class=" list-disc list-outside space-y-1 ps-2.5">
+                    @if (controlName?.hasError('required')) {
+                      <li>Full Name is required.</li>
+                    }
+                    @else if (controlName?.hasError('minlength')) {
+                      <li>Name must be at least 4 characters</li>
+                    }
+                  </ul>
+                </div>
+              </div>
+                }
+
+                <div class="relative mt-2">
+                  @let userNameControl = registerForm.get('username');
+                    <i class="fa-solid fa-at absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                    <input
+                    [class]="{
+                      'border-b-green-700' : controlName?.valid,
+                      'border-red-700' : controlName?.invalid && controlName?.touched
+                    }"
+                        formControlName="username"
+                        type="text"
+                        placeholder="User Name (ahmed123_)"
+                        class="w-full pl-12 p-3 bg-gray-100 border border-gray-100 rounded-lg placeholder:text-[16px] placeholder:text-gray-400"
+                    >
+                </div>
+              @if (userNameControl?.invalid && userNameControl?.touched) {
+                <div class="flex px-5 py-1 text-sm  text-rose-600 rounded-base " role="alert">
+                    <span class="sr-only">Danger</span>
+                  <div>
+                    <ul class=" list-disc list-outside space-y-1 ps-2.5">
+                      @if (userNameControl?.hasError('required')) {
+                        <li>User Name is required.</li>
+                      }@else if (userNameControl?.hasError('pattern')) {
+                        <li>Must contain at least 3 chars, for example: user123_</li>
+                      }
+
+                    </ul>
+                  </div>
+                </div>
+                }
+
+                <div class="relative mt-2">
+                  @let controlEmail = registerForm.get('email');
+                    <i class="fa-solid fa-at absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                    <input
+                    [class]="{
+                      'border-b-green-700' : controlEmail?.valid,
+                      'border-red-700' : controlEmail?.invalid && controlEmail?.touched
+                    }"
+                        formControlName="email"
+                        type="email"
+                        placeholder="Email Address"
+                        class="w-full pl-12 p-3 bg-gray-100 border border-gray-100 rounded-lg placeholder:text-[16px] placeholder:text-gray-400"
+                    >
+                </div>
+                @if (controlEmail?.invalid && controlEmail?.touched) {
+                <div class="flex px-5 py-1 text-sm  text-rose-600 rounded-base " role="alert">
+                    <span class="sr-only">Danger</span>
+                    <div>
+                  <ul class="list-disc list-outside space-y-1 ps-2.5">
+			                @if (controlEmail?.hasError('required')) {
+                          <li>Email is required.</li>
+                        }@else if (controlEmail?.hasError('email')) {
+                         <li>Please enter a valid email address.</li>
+                        }
+                  </ul>
+                    </div>
+                </div>
+                }
+
+                <div class="relative mt-2">
+                  @let genderControl = registerForm.get('gender');
+                    <i class="fa-solid fa-user-group absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                    <select
+                    [class]="{
+                      'border-b-green-700' : genderControl?.valid,
+                      'border-red-700' : genderControl?.invalid && genderControl?.touched
+                    }"
+                    formControlName="gender" id="countries" class="block w-full pl-12 p-3 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs">
+                        <option  value hidden>Choose Your Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                @if (genderControl?.invalid && genderControl?.touched) {
+                  <div class="flex px-5 py-1 text-sm  text-rose-600 rounded-base" role="alert">
+                  <span class="sr-only">Danger</span>
+                  <div>
+                  <ul class="list-disc list-outside space-y-1 ps-2.5">
+                  <li>Please select your gender.</li>
+                        </ul>
+                      </div>
+                    </div>
+                }
+
+                <div class="relative mt-2">
+                  @let dateControl = registerForm.get('dateOfBirth');
+                    <i class="fa-solid fa-calendar absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                    <input
+                      [class]="{
+                      'border-b-green-700' : dateControl?.valid,
+                      'border-rose-600' : dateControl?.invalid && dateControl?.touched
+                    }"
+                        formControlName="dateOfBirth"
+                        type="date"
+                        placeholder=""
+                        class="w-full pl-12 p-3 bg-gray-100 border border-gray-100 rounded-lg placeholder:text-[16px] placeholder:text-gray-400"
+                    >
+                </div>
+                @if (dateControl?.invalid && dateControl?.touched) {
+                  <div class="flex px-5 py-1 text-sm  text-rose-600 rounded-base " role="alert">
+                  <span class="sr-only">Danger</span>
+                <div>
+                  <ul class=" list-disc list-outside space-y-1 ps-2.5">
+                    <li>Date of birth is required.</li>
+                  </ul>
+                </div>
+                  </div>
+                }
+
+                <div class="relative mt-2">
+                  @let passwordControl = registerForm.get('password');
+                    <i class="fa-solid fa-key absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                    <input
+                    #pass
+                    [class]="{
+                      'border-b-green-700' : passwordControl?.valid,
+                      ' border-rose-600' : passwordControl?.invalid && passwordControl?.touched
+                    }"
+                        formControlName="password"
+                        type="password"
+                        placeholder="Password"
+                        class="w-full pl-12 p-3 bg-gray-100 border border-gray-100 rounded-lg placeholder:text-[16px] placeholder:text-gray-400"
+                    >
+                    <span (click)="showPassword(pass)" class="absolute top-1/2 inset-e-4 -translate-y-1/2 cursor-pointer">
+                      <i [class]="pass.type === 'password' ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+                    </span>
+                </div>
+                @if (passwordControl?.invalid && passwordControl?.touched) {
+                <div class="flex px-5 py-1 text-sm  text-rose-600 rounded-base " role="alert">
+                    <span class="sr-only">Danger</span>
+                  <div>
+                    <ul class=" list-disc list-outside space-y-1 ps-2.5">
+                      @if (passwordControl?.hasError('required')) {
+                        <li>Password is required.</li>
+                      }@else if (passwordControl?.hasError('pattern')) {
+                        <li>Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special</li>
+                      }
+
+                    </ul>
+                  </div>
+                </div>
+                }
+
+                <div class="relative mt-2">
+                  @let rePasswordControl = registerForm.get('rePassword');
+                    <i class="fa-solid fa-key absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                    <input
+                    #rePass
+                    [class]="{
+                      'border-b-green-700' : rePasswordControl?.valid,
+                      ' border-rose-600' : rePasswordControl?.invalid && rePasswordControl?.touched
+                    }"
+                        formControlName="rePassword"
+                        type="password"
+                        placeholder="Confirm Password"
+                        class="w-full pl-12 p-3 bg-gray-100 border border-gray-100 rounded-lg placeholder:text-[16px] placeholder:text-gray-400"
+                    >
+                    <span (click)="showRepassword(rePass)" class="absolute top-1/2 inset-e-4 -translate-y-1/2 cursor-pointer">
+                      <i [class]="rePass.type === 'password' ? 'fa fa-eye-slash' : 'fa fa-eye'" ></i>
+                    </span>
+                </div>
+                @if (rePasswordControl?.invalid && rePasswordControl?.touched) {
+                  <div
+                      class="flex px-5 py-1 text-sm  text-rose-600 rounded-base"
+                          role="alert">
+                          <span class="sr-only">Danger</span>
+                          <div>
+                            <ul class=" list-disc list-outside space-y-1 ps-2.5">
+			                        @if (rePasswordControl?.hasError('required')) {
+                                <li>Please confirm your password.</li>
+                              }@else if (rePasswordControl?.hasError('mismatch')) {
+                                <li>Passwords do not match.</li>
+                              }
+
+                            </ul>
+                          </div>
+                  </div>
+                }
+
+                    <button type="submit" class="mt-2 cursor-pointer w-full rounded-xl py-3 text-base font-extrabold text-white transition disabled:opacity-60 bg-[#00298d] hover:bg-[#001f6b]">
+                        Creat A New Account
+                        @if (isLoading) {
+                          <i class="fa fa-spinner animate-spin"></i>
+                        }
+                    </button>
+
+                    <p class="text-center text-rose-600 pt-2">{{msgError}}</p>
+
+                <button
+                routerLink="/login"
+                type="button" class=" cursor-pointer hover:bg-gray-100 border border-blue-600 text-blue-600 w-full rounded-full py-2">
+                  I already have an account
+                </button>
+            </form>
+        </div>
